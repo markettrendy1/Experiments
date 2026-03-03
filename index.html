@@ -1,0 +1,1115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!--
+    Modern portfolio (single-page) for:
+    - Presentation Design (primary)
+    - Graphic Design
+    - Web Development
+    - Social Media Management
+    - Graphic Design Coaching
+    How to customize quickly:
+    1) Search for: YOUR_NAME, YOUR_EMAIL, YOUR_CITY, YOUR_SITE, YOUR_HANDLE
+    2) Replace portfolio items with real work + links
+    3) Replace metrics + testimonials with real numbers/quotes
+  -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#0b1220" />
+  <title>YOUR_NAME | Presentation Designer + Web Developer</title>
+  <meta name="description" content="Presentation design-first portfolio: pitch decks, keynote talks, brand systems, websites, and social media that convert. Coaching available." />
+  <meta name="keywords" content="presentation designer, pitch deck design, powerpoint designer, keynote designer, graphic design, web development, social media management, design coaching" />
+  <meta name="author" content="YOUR_NAME" />
+  <!-- Open Graph -->
+  <meta property="og:title" content="YOUR_NAME | Presentation Designer + Web Developer" />
+  <meta property="og:description" content="Presentation design-first portfolio: pitch decks, talks, brands, websites, and social content that convert." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://YOUR_SITE" />
+  <meta property="og:image" content="https://YOUR_SITE/og-image.jpg" />
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="YOUR_NAME | Presentation Designer + Web Developer" />
+  <meta name="twitter:description" content="Decks, sites, and brand visuals that actually work." />
+  <meta name="twitter:image" content="https://YOUR_SITE/og-image.jpg" />
+  <!-- Favicon placeholders -->
+  <link rel="icon" href="favicon.ico" />
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#070b14;
+      --panel:rgba(255,255,255,.06);
+      --panel2:rgba(255,255,255,.08);
+      --text:rgba(255,255,255,.92);
+      --muted:rgba(255,255,255,.72);
+      --faint:rgba(255,255,255,.55);
+      --line:rgba(255,255,255,.12);
+      --brand:#7c3aed;  /* purple */
+      --brand2:#06b6d4; /* cyan */
+      --ok:#22c55e;
+      --warn:#f59e0b;
+      --shadow: 0 20px 50px rgba(0,0,0,.45);
+      --radius: 18px;
+      --radius2: 26px;
+      --max: 1120px;
+    }
+    *{ box-sizing:border-box; }
+    html{ scroll-behavior:smooth; }
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      background:
+        radial-gradient(900px 700px at 15% 10%, rgba(124,58,237,.25), transparent 60%),
+        radial-gradient(900px 700px at 85% 20%, rgba(6,182,212,.18), transparent 55%),
+        radial-gradient(800px 600px at 50% 85%, rgba(34,197,94,.10), transparent 55%),
+        var(--bg);
+      color:var(--text);
+      line-height:1.55;
+    }
+    a{ color:inherit; text-decoration:none; }
+    a:focus, button:focus, input:focus, textarea:focus{
+      outline:3px solid rgba(6,182,212,.35);
+      outline-offset:2px;
+      border-radius:10px;
+    }
+    .container{ max-width:var(--max); margin:0 auto; padding:0 20px; }
+    .skip{
+      position:absolute; left:-9999px; top:auto; width:1px; height:1px; overflow:hidden;
+    }
+    .skip:focus{
+      position:fixed; left:20px; top:20px; width:auto; height:auto; padding:10px 12px;
+      background:rgba(0,0,0,.8); border:1px solid var(--line); z-index:9999;
+    }
+    /* Top nav */
+    .nav{
+      position:sticky; top:0; z-index:1000;
+      backdrop-filter: blur(12px);
+      background:linear-gradient(to bottom, rgba(7,11,20,.85), rgba(7,11,20,.55));
+      border-bottom:1px solid var(--line);
+    }
+    .nav-inner{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:14px; padding:14px 0;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      font-weight:800; letter-spacing:.3px;
+    }
+    .logo{
+      width:34px; height:34px; border-radius:12px;
+      background: radial-gradient(circle at 30% 30%, rgba(124,58,237,.95), rgba(6,182,212,.85));
+      box-shadow: 0 12px 30px rgba(124,58,237,.22);
+    }
+    .nav-links{
+      display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+      font-size:14px; color:var(--muted);
+    }
+    .nav-links a{ padding:8px 10px; border-radius:12px; }
+    .nav-links a:hover{ background:rgba(255,255,255,.06); color:var(--text); }
+    .nav-cta{
+      display:flex; align-items:center; gap:10px;
+    }
+    /* Buttons */
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:8px;
+      padding:10px 14px; border-radius:14px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.06);
+      color:var(--text);
+      font-weight:600; font-size:14px;
+      transition: transform .15s ease, background .15s ease, border .15s ease;
+      cursor:pointer;
+      user-select:none;
+    }
+    .btn:hover{ transform: translateY(-1px); background:rgba(255,255,255,.09); border-color:rgba(255,255,255,.18); }
+    .btn-primary{
+      border-color: rgba(124,58,237,.55);
+      background: linear-gradient(135deg, rgba(124,58,237,.95), rgba(6,182,212,.80));
+      box-shadow: 0 18px 40px rgba(124,58,237,.22);
+    }
+    .btn-primary:hover{ border-color: rgba(6,182,212,.60); }
+    .btn-ghost{
+      background:transparent;
+    }
+    .pill{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:7px 10px; border-radius:999px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.05);
+      color:var(--muted);
+      font-size:13px; font-weight:600;
+    }
+    .dot{ width:8px; height:8px; border-radius:50%; background:var(--ok); box-shadow:0 0 0 6px rgba(34,197,94,.12); }
+    /* Layout blocks */
+    section{ padding:72px 0; }
+    .grid{
+      display:grid;
+      grid-template-columns: 1.25fr .75fr;
+      gap:22px;
+      align-items:start;
+    }
+    @media (max-width: 920px){
+      .grid{ grid-template-columns: 1fr; }
+      .nav-links{ display:none; }
+    }
+    .panel{
+      background:linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.04));
+      border:1px solid var(--line);
+      border-radius:var(--radius2);
+      box-shadow:var(--shadow);
+    }
+    .panel-pad{ padding:24px; }
+    .title{
+      font-size:48px;
+      line-height:1.04;
+      margin:14px 0 10px;
+      letter-spacing:-.8px;
+    }
+    @media (max-width: 520px){
+      .title{ font-size:38px; }
+    }
+    .subtitle{
+      color:var(--muted);
+      font-size:16px;
+      margin:0 0 18px;
+      max-width:62ch;
+    }
+    .kpi-row{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:10px;
+      margin-top:18px;
+    }
+    @media (max-width: 520px){
+      .kpi-row{ grid-template-columns: 1fr; }
+    }
+    .kpi{
+      padding:14px; border-radius:16px;
+      background:rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.10);
+    }
+    .kpi b{ display:block; font-size:18px; }
+    .kpi span{ color:var(--muted); font-size:13px; }
+    .hero-art{
+      padding:22px;
+      position:relative;
+      overflow:hidden;
+    }
+    .hero-card{
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:18px;
+      padding:16px;
+      margin-bottom:12px;
+    }
+    .hero-card h3{ margin:0 0 6px; font-size:14px; letter-spacing:.2px; }
+    .hero-card p{ margin:0; color:var(--muted); font-size:13px; }
+    .spark{
+      position:absolute; inset:auto -120px -120px auto;
+      width:360px; height:360px; border-radius:50%;
+      background: radial-gradient(circle at 30% 30%, rgba(6,182,212,.35), rgba(124,58,237,.25), transparent 60%);
+      filter: blur(2px);
+      pointer-events:none;
+    }
+    /* Section headings */
+    .h2{
+      font-size:26px;
+      letter-spacing:-.3px;
+      margin:0 0 10px;
+    }
+    .lead{
+      color:var(--muted);
+      margin:0 0 18px;
+      max-width:75ch;
+    }
+    .tag-row{ display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 0; }
+    /* Cards / lists */
+    .cards{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:14px;
+    }
+    @media (max-width: 920px){ .cards{ grid-template-columns: 1fr; } }
+    .card{
+      padding:18px;
+      border-radius:18px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.05);
+    }
+    .card h3{ margin:0 0 8px; font-size:16px; }
+    .card p{ margin:0; color:var(--muted); font-size:14px; }
+    .card ul{ margin:10px 0 0; padding-left:18px; color:var(--muted); font-size:14px; }
+    .card li{ margin:6px 0; }
+    .icon{
+      width:36px; height:36px; border-radius:14px;
+      display:grid; place-items:center;
+      border:1px solid rgba(255,255,255,.12);
+      background: linear-gradient(135deg, rgba(124,58,237,.25), rgba(6,182,212,.18));
+      margin-bottom:10px;
+    }
+    /* Portfolio */
+    .portfolio{
+      display:grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap:14px;
+    }
+    @media (max-width: 920px){ .portfolio{ grid-template-columns: 1fr; } }
+    .work{
+      overflow:hidden;
+      border-radius:20px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+    }
+    .work-top{
+      padding:16px 16px 10px;
+      display:flex; align-items:flex-start; justify-content:space-between; gap:10px;
+    }
+    .work h3{ margin:0; font-size:16px; }
+    .work .meta{ color:var(--muted); font-size:13px; margin-top:4px; }
+    .badge{
+      font-size:12px; font-weight:700;
+      padding:7px 10px; border-radius:999px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.05);
+      color:var(--muted);
+      white-space:nowrap;
+    }
+    .preview{
+      height:170px;
+      background:
+        linear-gradient(135deg, rgba(124,58,237,.25), rgba(6,182,212,.15)),
+        radial-gradient(400px 260px at 70% 20%, rgba(255,255,255,.12), transparent 60%),
+        rgba(255,255,255,.03);
+      border-top:1px solid rgba(255,255,255,.10);
+      display:flex; align-items:flex-end;
+      padding:14px 16px;
+      color:rgba(255,255,255,.85);
+      font-size:13px;
+    }
+    .work-bottom{
+      padding:14px 16px 16px;
+      border-top:1px solid rgba(255,255,255,.10);
+      color:var(--muted);
+      font-size:14px;
+    }
+    .work-bottom b{ color:var(--text); }
+    .work-actions{ display:flex; gap:10px; margin-top:12px; flex-wrap:wrap; }
+    /* Timeline */
+    .timeline{ display:grid; gap:12px; }
+    .tl-item{
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.04);
+      border-radius:18px;
+      padding:16px;
+      display:grid;
+      grid-template-columns: 160px 1fr;
+      gap:14px;
+    }
+    @media (max-width: 720px){ .tl-item{ grid-template-columns:1fr; } }
+    .tl-item .when{ color:var(--faint); font-weight:700; font-size:13px; }
+    .tl-item h3{ margin:0 0 5px; font-size:15px; }
+    .tl-item p{ margin:0; color:var(--muted); font-size:14px; }
+    /* Testimonials */
+    .quotes{ display:grid; grid-template-columns: repeat(3, 1fr); gap:14px; }
+    @media (max-width: 920px){ .quotes{ grid-template-columns:1fr; } }
+    blockquote{
+      margin:0;
+      padding:18px;
+      border-radius:18px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.05);
+    }
+    blockquote p{ margin:0 0 10px; color:rgba(255,255,255,.86); font-size:14px; }
+    blockquote footer{ color:var(--muted); font-size:13px; }
+    /* Forms */
+    form{ display:grid; gap:10px; }
+    label{ font-size:13px; color:var(--muted); font-weight:700; }
+    input, textarea, select{
+      width:100%;
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.18);
+      color:var(--text);
+      font: inherit;
+    }
+    textarea{ min-height:120px; resize:vertical; }
+    .two{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:10px;
+    }
+    @media (max-width: 720px){ .two{ grid-template-columns: 1fr; } }
+    .fineprint{ color:var(--faint); font-size:12px; margin:8px 0 0; }
+    /* Footer */
+    footer{
+      padding:34px 0 46px;
+      border-top:1px solid var(--line);
+      color:var(--muted);
+    }
+    .footer-row{
+      display:flex; justify-content:space-between; align-items:flex-start; gap:14px; flex-wrap:wrap;
+    }
+    .footer-row a{ color:var(--muted); }
+    .footer-row a:hover{ color:var(--text); }
+    /* Small utilities */
+    .muted{ color:var(--muted); }
+    .hr{ height:1px; background:var(--line); margin:18px 0; }
+    .sr-only{
+      position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+      overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;
+    }
+  </style>
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "YOUR_NAME",
+    "jobTitle": "Presentation Designer, Graphic Designer, Web Developer",
+    "url": "https://YOUR_SITE",
+    "sameAs": [
+      "https://www.linkedin.com/in/YOUR_HANDLE",
+      "https://www.behance.net/YOUR_HANDLE",
+      "https://dribbble.com/YOUR_HANDLE"
+    ],
+    "knowsAbout": [
+      "Presentation Design",
+      "Pitch Deck Design",
+      "PowerPoint",
+      "Keynote",
+      "Brand Identity",
+      "Web Development",
+      "Social Media Management",
+      "Design Coaching"
+    ],
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "YOUR_CITY",
+      "addressCountry": "US"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav" role="banner">
+    <div class="container">
+      <div class="nav-inner">
+        <a class="brand" href="#top" aria-label="Go to top">
+          <span class="logo" aria-hidden="true"></span>
+          <span>YOUR_NAME</span>
+        </a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#work">Work</a>
+          <a href="#services">Services</a>
+          <a href="#process">Process</a>
+          <a href="#about">About</a>
+          <a href="#coaching">Coaching</a>
+          <a href="#testimonials">Testimonials</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <div class="nav-cta">
+          <a class="btn btn-ghost" href="#contact">Get a quote</a>
+          <a class="btn btn-primary" href="#contact" aria-label="Book a discovery call">Book a call</a>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <!-- HERO -->
+    <section id="top">
+      <div class="container">
+        <div class="grid">
+          <div class="panel panel-pad">
+            <span class="pill"><span class="dot" aria-hidden="true"></span> Available for projects · Decks prioritized</span>
+            <h1 class="title">Presentation design that makes people <span style="color:rgba(6,182,212,.95)">say yes</span>.</h1>
+            <p class="subtitle">
+              I design <b>pitch decks, keynote talks, and presentation systems</b> that look sharp, tell a story, and
+              land the point. Also: brand design, websites, and social media, because modern work loves chaos.
+            </p>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:10px;">
+              <a class="btn btn-primary" href="#work">See deck work</a>
+              <a class="btn" href="#services">Services</a>
+              <a class="btn" href="#contact">Request pricing</a>
+            </div>
+            <div class="kpi-row" aria-label="Key stats">
+              <div class="kpi">
+                <b>50+ decks</b>
+                <span>Built for startups, execs, educators</span>
+              </div>
+              <div class="kpi">
+                <b>10–30% faster</b>
+                <span>Delivery via reusable slide systems</span>
+              </div>
+              <div class="kpi">
+                <b>Multi-skill</b>
+                <span>Design + dev + social + coaching</span>
+              </div>
+            </div>
+            <div class="tag-row" aria-label="Tools">
+              <span class="pill">PowerPoint</span>
+              <span class="pill">Keynote</span>
+              <span class="pill">Google Slides</span>
+              <span class="pill">Figma</span>
+              <span class="pill">Adobe CC</span>
+              <span class="pill">Webflow</span>
+              <span class="pill">React</span>
+            </div>
+          </div>
+          <aside class="panel hero-art" aria-label="Highlights">
+            <div class="hero-card">
+              <h3>Deck Design (Primary)</h3>
+              <p>Pitch decks, sales decks, investor updates, training, conference talks, templates + systems.</p>
+            </div>
+            <div class="hero-card">
+              <h3>Web + Brand Support</h3>
+              <p>Landing pages, portfolios, lightweight sites, brand identity, and design handoff that developers won't hate.</p>
+            </div>
+            <div class="hero-card">
+              <h3>Social Media Management</h3>
+              <p>Content systems, post templates, monthly calendars, and performance-focused iteration.</p>
+            </div>
+            <div class="hero-card">
+              <h3>Coaching</h3>
+              <p>Presentation design coaching, critique sessions, and systems so you stop rebuilding slides forever.</p>
+            </div>
+            <div class="spark" aria-hidden="true"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+    <!-- TRUST / LOGOS -->
+    <section aria-label="Social proof">
+      <div class="container">
+        <div class="panel panel-pad">
+          <p class="muted" style="margin:0 0 12px;">
+            Trusted by teams who needed their story to land (replace with real client logos/names):
+          </p>
+          <div class="cards" role="list" aria-label="Client list">
+            <div class="card" role="listitem"><b>Client / Org 01</b><div class="muted" style="font-size:13px;">Pitch deck refresh</div></div>
+            <div class="card" role="listitem"><b>Client / Org 02</b><div class="muted" style="font-size:13px;">Presentation system</div></div>
+            <div class="card" role="listitem"><b>Client / Org 03</b><div class="muted" style="font-size:13px;">Sales deck + landing page</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- WORK -->
+    <section id="work">
+      <div class="container">
+        <h2 class="h2">Selected work</h2>
+        <p class="lead">
+          Emphasis on decks because that's where the money and the stakes are. Replace these with your real projects
+          (and link to PDFs / case studies).
+        </p>
+        <div class="portfolio">
+          <article class="work" aria-label="Pitch deck case study">
+            <div class="work-top">
+              <div>
+                <h3>Investor Pitch Deck</h3>
+                <div class="meta">Series Seed · 14 slides · Story + design system</div>
+              </div>
+              <span class="badge">Presentation Design</span>
+            </div>
+            <div class="preview">Preview area (add image or embed)</div>
+            <div class="work-bottom">
+              <b>Outcome:</b> Improved clarity, tightened narrative, redesigned charts. Placeholder metric:
+              "Helped raise $X" or "Improved conversion by Y%."
+              <div class="work-actions">
+                <a class="btn" href="#" aria-label="View case study">Case study</a>
+                <a class="btn" href="#" aria-label="View PDF">PDF</a>
+              </div>
+            </div>
+          </article>
+          <article class="work" aria-label="Sales deck case study">
+            <div class="work-top">
+              <div>
+                <h3>Sales Deck + Template System</h3>
+                <div class="meta">B2B SaaS · 22 slides · Modular templates</div>
+              </div>
+              <span class="badge">Presentation Design</span>
+            </div>
+            <div class="preview">Preview area (add image or embed)</div>
+            <div class="work-bottom">
+              <b>Outcome:</b> Consistent brand across teams, faster deck production, better visuals.
+              <div class="work-actions">
+                <a class="btn" href="#">Case study</a>
+                <a class="btn" href="#">Before/After</a>
+              </div>
+            </div>
+          </article>
+          <article class="work" aria-label="Conference talk deck">
+            <div class="work-top">
+              <div>
+                <h3>Keynote / Conference Talk Deck</h3>
+                <div class="meta">Speaker deck · 35 slides · Visual storytelling</div>
+              </div>
+              <span class="badge">Presentation Design</span>
+            </div>
+            <div class="preview">Preview area (add image or embed)</div>
+            <div class="work-bottom">
+              <b>Outcome:</b> Stronger pacing, visuals that support the speaker, readable from the back row.
+              <div class="work-actions">
+                <a class="btn" href="#">Case study</a>
+                <a class="btn" href="#">Slides</a>
+              </div>
+            </div>
+          </article>
+          <article class="work" aria-label="Brand and web project">
+            <div class="work-top">
+              <div>
+                <h3>Brand + Landing Page</h3>
+                <div class="meta">Identity · Web build · Handoff package</div>
+              </div>
+              <span class="badge">Web + Brand</span>
+            </div>
+            <div class="preview">Preview area (add image or embed)</div>
+            <div class="work-bottom">
+              <b>Outcome:</b> Unified look across deck, web, and social. Reduced visual inconsistency.
+              <div class="work-actions">
+                <a class="btn" href="#">Live site</a>
+                <a class="btn" href="#">Brand kit</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <!-- SERVICES -->
+    <section id="services">
+      <div class="container">
+        <h2 class="h2">Services</h2>
+        <p class="lead">Industry-standard offerings, clearly scoped so nobody has to argue about what "a deck" means.</p>
+        <div class="cards">
+          <div class="card">
+            <div class="icon" aria-hidden="true">📊</div>
+            <h3>Presentation Design (Primary)</h3>
+            <p>Decks that combine narrative, design, and structure. Built for real audiences, not Dribbble.</p>
+            <ul>
+              <li>Pitch decks (investor, demo day, internal)</li>
+              <li>Sales decks &amp; proposals</li>
+              <li>Keynote / conference talks</li>
+              <li>Training &amp; workshop decks</li>
+              <li>Templates + slide systems (master slides, components)</li>
+              <li>Data visualization &amp; chart redesign</li>
+              <li>Accessibility checks (contrast, legibility, layout)</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="icon" aria-hidden="true">🎨</div>
+            <h3>Graphic Design</h3>
+            <p>Brand and marketing visuals that match the deck system and don't drift into chaos.</p>
+            <ul>
+              <li>Brand identity (logo, color, typography)</li>
+              <li>Campaign assets (ads, banners, print)</li>
+              <li>Design systems &amp; style guides</li>
+              <li>Illustration &amp; iconography (as needed)</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="icon" aria-hidden="true">💻</div>
+            <h3>Web Development</h3>
+            <p>Fast, clean sites built for conversion and clarity. The basics, done properly.</p>
+            <ul>
+              <li>Landing pages &amp; marketing sites</li>
+              <li>Portfolio &amp; personal sites</li>
+              <li>Webflow / Framer builds (optional)</li>
+              <li>HTML/CSS/JS or React builds</li>
+              <li>SEO foundations + analytics setup</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="icon" aria-hidden="true">📣</div>
+            <h3>Social Media Management</h3>
+            <p>Systems and content that are consistent, scheduled, and tied to goals.</p>
+            <ul>
+              <li>Content strategy + monthly calendars</li>
+              <li>Template packs for posts/stories</li>
+              <li>Basic performance tracking &amp; iteration</li>
+              <li>Brand consistency across platforms</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="icon" aria-hidden="true">🧠</div>
+            <h3>Coaching</h3>
+            <p>For teams and individuals who want to stop guessing and start shipping.</p>
+            <ul>
+              <li>Deck critique sessions (live)</li>
+              <li>Presentation design fundamentals</li>
+              <li>Template + workflow setup</li>
+              <li>Portfolio review (designers)</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="icon" aria-hidden="true">🧩</div>
+            <h3>Done-with-you Packages</h3>
+            <p>When you want speed + guidance, not endless revisions.</p>
+            <ul>
+              <li>"Deck in a Week" sprint</li>
+              <li>Sales kit: deck + one-pager + landing page</li>
+              <li>Brand kit + deck template system</li>
+              <li>Creator kit: deck + social templates</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- PROCESS -->
+    <section id="process">
+      <div class="container">
+        <div class="panel panel-pad">
+          <h2 class="h2">Process</h2>
+          <p class="lead">A predictable process so your project doesn't become a feelings-based art experiment.</p>
+          <div class="timeline">
+            <div class="tl-item">
+              <div class="when">1) Discovery</div>
+              <div>
+                <h3>Goal + audience + constraints</h3>
+                <p>We define who this is for, what "success" means, and what assets exist (or don't).</p>
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="when">2) Story</div>
+              <div>
+                <h3>Narrative + structure</h3>
+                <p>Outline, slide flow, messaging hierarchy. The part everyone skips and then regrets.</p>
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="when">3) Design</div>
+              <div>
+                <h3>Visual system + key slides</h3>
+                <p>Typography, layout rules, components, charts, and a small set of "hero slides" first.</p>
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="when">4) Build</div>
+              <div>
+                <h3>Full deck production</h3>
+                <p>We scale the system across all slides, ensuring consistency, readability, and pacing.</p>
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="when">5) Deliver</div>
+              <div>
+                <h3>Handoff + editability</h3>
+                <p>Editable files, exported PDFs, font guidance, and a short "how to use this" guide.</p>
+              </div>
+            </div>
+          </div>
+          <div class="hr"></div>
+          <div class="cards">
+            <div class="card">
+              <h3>What you get</h3>
+              <ul>
+                <li>Editable deck file (PPTX/Keynote/Slides)</li>
+                <li>Exported PDF (screen + print optimized)</li>
+                <li>Component library (icons, charts, layouts)</li>
+                <li>Brand alignment (or rebuild if needed)</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>Optional add-ons</h3>
+              <ul>
+                <li>Speaker notes + talk track</li>
+                <li>One-page summary / leave-behind</li>
+                <li>Landing page aligned to deck</li>
+                <li>Social template pack</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>Typical timelines</h3>
+              <ul>
+                <li>Deck refresh: 3–7 days</li>
+                <li>New pitch deck: 1–2 weeks</li>
+                <li>Template system: 1–3 weeks</li>
+                <li>Sprint option available</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="container">
+        <div class="grid">
+          <div class="panel panel-pad">
+            <h2 class="h2">About</h2>
+            <p class="lead">
+              Write a short bio that sounds like a capable professional, not a motivational poster.
+              Mention the kind of clients you serve and why presentation design is your core specialty.
+            </p>
+            <div class="cards">
+              <div class="card">
+                <h3>Core skills</h3>
+                <p class="muted">Deck strategy, narrative, visual systems, chart design, brand alignment, production speed.</p>
+              </div>
+              <div class="card">
+                <h3>Industries</h3>
+                <p class="muted">SaaS, healthcare, education, finance, consumer, nonprofits (replace with yours).</p>
+              </div>
+              <div class="card">
+                <h3>Working style</h3>
+                <p class="muted">Clear scope, fast feedback loops, clean files, and no mystery-meat deliverables.</p>
+              </div>
+            </div>
+            <div class="hr"></div>
+            <h3 style="margin:0 0 10px;">Experience</h3>
+            <div class="timeline" aria-label="Experience timeline">
+              <div class="tl-item">
+                <div class="when">2023–Now</div>
+                <div>
+                  <h3>Freelance / Studio</h3>
+                  <p>Presentation design, web builds, and brand systems for founders and teams.</p>
+                </div>
+              </div>
+              <div class="tl-item">
+                <div class="when">2020–2023</div>
+                <div>
+                  <h3>Designer / Developer</h3>
+                  <p>Owned design systems and front-end implementation. Improved conversion + consistency.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <aside class="panel panel-pad" aria-label="Credentials">
+            <h2 class="h2">Credentials</h2>
+            <p class="lead">Put the "trust signals" where people can find them.</p>
+            <div class="card">
+              <h3>Education</h3>
+              <p class="muted">Degree / Program · School · Year</p>
+            </div>
+            <div class="card" style="margin-top:12px;">
+              <h3>Certifications</h3>
+              <ul>
+                <li>Certification 1 (Year)</li>
+                <li>Certification 2 (Year)</li>
+              </ul>
+            </div>
+            <div class="card" style="margin-top:12px;">
+              <h3>Awards / Features</h3>
+              <ul>
+                <li>Award / Publication (Year)</li>
+                <li>Conference / Feature (Year)</li>
+              </ul>
+            </div>
+            <div class="hr"></div>
+            <div class="card">
+              <h3>Tool stack</h3>
+              <p class="muted">
+                PowerPoint, Keynote, Google Slides, Figma, Illustrator, Photoshop, After Effects (optional),
+                Webflow/Framer, HTML/CSS/JS, React.
+              </p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+    <!-- COACHING -->
+    <section id="coaching">
+      <div class="container">
+        <h2 class="h2">Coaching</h2>
+        <p class="lead">
+          Coaching for designers, founders, and teams who want to make better decks without hiring a full-time slide wizard.
+        </p>
+        <div class="cards">
+          <div class="card">
+            <h3>Deck Critique (60–90 min)</h3>
+            <p>Live review, edits, and a concrete action plan. You leave with fixes, not vibes.</p>
+            <ul>
+              <li>Messaging clarity + structure</li>
+              <li>Visual hierarchy + slide design</li>
+              <li>Charts and data readability</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Template + System Setup</h3>
+            <p>Stop rebuilding slides. Get masters, components, and layout rules that scale.</p>
+            <ul>
+              <li>Master slides + components</li>
+              <li>Brand alignment</li>
+              <li>Workflow + best practices</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Designer Coaching</h3>
+            <p>For creatives leveling up: portfolio, client process, and production speed.</p>
+            <ul>
+              <li>Portfolio review + positioning</li>
+              <li>Process + pricing feedback</li>
+              <li>Presentation craft fundamentals</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- TESTIMONIALS -->
+    <section id="testimonials">
+      <div class="container">
+        <h2 class="h2">Testimonials</h2>
+        <p class="lead">Replace these placeholders with real quotes. People trust strangers on the internet. It's wild.</p>
+        <div class="quotes">
+          <blockquote>
+            <p>"They turned our messy narrative into a deck that actually made sense. The visuals were top-tier."</p>
+            <footer>Client Name · Title, Company</footer>
+          </blockquote>
+          <blockquote>
+            <p>"Fast turnaround, clean files, and the template system saved our team hours every week."</p>
+            <footer>Client Name · Team Lead</footer>
+          </blockquote>
+          <blockquote>
+            <p>"Best slide designer I've worked with. Charts became readable and the story finally landed."</p>
+            <footer>Client Name · Founder</footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+    <!-- PRICING / PACKAGES -->
+    <section aria-label="Packages">
+      <div class="container">
+        <div class="panel panel-pad">
+          <h2 class="h2">Packages</h2>
+          <p class="lead">Give people a starting point. You can still customize. This is about reducing back-and-forth.</p>
+          <div class="cards">
+            <div class="card">
+              <h3>Deck Refresh</h3>
+              <p class="muted">For existing decks that need clarity + polish.</p>
+              <ul>
+                <li>Up to X slides</li>
+                <li>Visual cleanup + hierarchy</li>
+                <li>Charts redesign (limited)</li>
+                <li>2 revision rounds</li>
+              </ul>
+              <div class="work-actions">
+                <a class="btn btn-primary" href="#contact">Request quote</a>
+              </div>
+            </div>
+            <div class="card">
+              <h3>Pitch Deck Build</h3>
+              <p class="muted">From outline to finished deck system.</p>
+              <ul>
+                <li>Story structure + messaging</li>
+                <li>Custom design system</li>
+                <li>Full production</li>
+                <li>Handoff + exports</li>
+              </ul>
+              <div class="work-actions">
+                <a class="btn btn-primary" href="#contact">Request quote</a>
+              </div>
+            </div>
+            <div class="card">
+              <h3>Template System</h3>
+              <p class="muted">For teams who make decks constantly.</p>
+              <ul>
+                <li>Masters + components</li>
+                <li>Layout library (10–30 slides)</li>
+                <li>Chart styles + icons</li>
+                <li>Usage guide</li>
+              </ul>
+              <div class="work-actions">
+                <a class="btn btn-primary" href="#contact">Request quote</a>
+              </div>
+            </div>
+          </div>
+          <p class="fineprint">
+            Tip: If you list rates, keep it simple (hourly/day rate + package ranges). If you don't, make the CTA easy.
+          </p>
+        </div>
+      </div>
+    </section>
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="container">
+        <div class="grid">
+          <div class="panel panel-pad">
+            <h2 class="h2">Contact</h2>
+            <p class="lead">
+              Share enough detail so I can estimate scope and timeline. "I need a deck" is not a scope. It's a cry for help.
+            </p>
+            <!-- NOTE: This form is front-end only. Wire it to your backend/service (Formspree, Netlify forms, etc.) -->
+            <form id="contactForm" novalidate>
+              <div class="two">
+                <div>
+                  <label for="name">Full name *</label>
+                  <input id="name" name="name" autocomplete="name" required placeholder="Jane Founder" />
+                </div>
+                <div>
+                  <label for="email">Email *</label>
+                  <input id="email" name="email" type="email" autocomplete="email" required placeholder="jane@company.com" />
+                </div>
+              </div>
+              <div class="two">
+                <div>
+                  <label for="company">Company / Organization</label>
+                  <input id="company" name="company" autocomplete="organization" placeholder="Company Inc." />
+                </div>
+                <div>
+                  <label for="budget">Budget range</label>
+                  <select id="budget" name="budget">
+                    <option value="">Select…</option>
+                    <option>$500–$1,500</option>
+                    <option>$1,500–$3,500</option>
+                    <option>$3,500–$7,500</option>
+                    <option>$7,500+</option>
+                  </select>
+                </div>
+              </div>
+              <div class="two">
+                <div>
+                  <label for="service">Service *</label>
+                  <select id="service" name="service" required>
+                    <option value="">Select…</option>
+                    <option>Presentation design (pitch/sales/keynote)</option>
+                    <option>Template system</option>
+                    <option>Graphic design / brand</option>
+                    <option>Web development</option>
+                    <option>Social media management</option>
+                    <option>Coaching</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="timeline">Timeline</label>
+                  <select id="timeline" name="timeline">
+                    <option value="">Select…</option>
+                    <option>ASAP (rush)</option>
+                    <option>1–2 weeks</option>
+                    <option>3–4 weeks</option>
+                    <option>Flexible</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label for="details">Project details *</label>
+                <textarea id="details" name="details" required placeholder="What's the goal, audience, number of slides/pages, assets you have, and any hard deadlines?"></textarea>
+              </div>
+              <div class="two">
+                <div>
+                  <label for="links">Links (deck, brand, website)</label>
+                  <input id="links" name="links" placeholder="Google Drive / Figma / website URL" />
+                </div>
+                <div>
+                  <label for="source">How did you find me?</label>
+                  <input id="source" name="source" placeholder="Referral, LinkedIn, Behance…" />
+                </div>
+              </div>
+              <button class="btn btn-primary" type="submit">Send inquiry</button>
+              <p id="formMsg" class="fineprint" role="status" aria-live="polite"></p>
+              <p class="fineprint">
+                Prefer email? Write me at <a href="mailto:YOUR_EMAIL"><b>YOUR_EMAIL</b></a>. Or book a call link (Calendly) if you use one.
+              </p>
+            </form>
+          </div>
+          <aside class="panel panel-pad" aria-label="Contact details">
+            <h2 class="h2">Details</h2>
+            <div class="card">
+              <h3>Email</h3>
+              <p class="muted"><a href="mailto:YOUR_EMAIL">YOUR_EMAIL</a></p>
+            </div>
+            <div class="card" style="margin-top:12px;">
+              <h3>Location</h3>
+              <p class="muted">YOUR_CITY · Remote friendly</p>
+            </div>
+            <div class="card" style="margin-top:12px;">
+              <h3>Availability</h3>
+              <p class="muted">New projects starting: <b>MM/DD</b> (replace)</p>
+            </div>
+            <div class="hr"></div>
+            <div class="card">
+              <h3>Newsletter (optional)</h3>
+              <p class="muted">Short tips on decks, storytelling, and design systems. No spam. I hate spam too.</p>
+              <form id="newsletterForm" novalidate>
+                <label class="sr-only" for="nlemail">Email</label>
+                <input id="nlemail" type="email" placeholder="you@email.com" />
+                <button class="btn" type="submit">Subscribe</button>
+                <p id="nlMsg" class="fineprint" role="status" aria-live="polite"></p>
+              </form>
+            </div>
+            <div class="tag-row" aria-label="Social links">
+              <a class="pill" href="#" aria-label="LinkedIn">LinkedIn</a>
+              <a class="pill" href="#" aria-label="Behance">Behance</a>
+              <a class="pill" href="#" aria-label="Dribbble">Dribbble</a>
+              <a class="pill" href="#" aria-label="GitHub">GitHub</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer role="contentinfo">
+    <div class="container">
+      <div class="footer-row">
+        <div>
+          <div class="brand" style="gap:10px;">
+            <span class="logo" aria-hidden="true"></span>
+            <span>YOUR_NAME</span>
+          </div>
+          <p class="muted" style="margin:10px 0 0;">
+            Presentation-first designer &amp; developer. Decks, brands, websites, and coaching.
+          </p>
+        </div>
+        <div style="display:flex; gap:18px; flex-wrap:wrap;">
+          <a href="#work">Work</a>
+          <a href="#services">Services</a>
+          <a href="#process">Process</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+      <div class="hr"></div>
+      <div class="footer-row">
+        <small>© <span id="year"></span> YOUR_NAME. All rights reserved.</small>
+        <small class="muted">Built with HTML/CSS/JS. No frameworks. No excuses.</small>
+      </div>
+    </div>
+  </footer>
+  <script>
+    // Tiny JS for UX. Replace with real form handling when you deploy.
+    const yearEl = document.getElementById('year');
+    yearEl.textContent = new Date().getFullYear();
+    const contactForm = document.getElementById('contactForm');
+    const formMsg = document.getElementById('formMsg');
+    function validateEmail(email){
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    }
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      formMsg.textContent = '';
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const service = document.getElementById('service').value.trim();
+      const details = document.getElementById('details').value.trim();
+      if(!name || !email || !service || !details){
+        formMsg.textContent = 'Please fill the required fields (name, email, service, details).';
+        return;
+      }
+      if(!validateEmail(email)){
+        formMsg.textContent = 'That email address looks suspicious. Fix it and try again.';
+        return;
+      }
+      // Demo success (wire to backend in real life)
+      formMsg.textContent = 'Message ready to send. Connect this form to Formspree/Netlify/etc. for actual delivery.';
+      contactForm.reset();
+    });
+    const newsletterForm = document.getElementById('newsletterForm');
+    const nlMsg = document.getElementById('nlMsg');
+    newsletterForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      nlMsg.textContent = '';
+      const em = document.getElementById('nlemail').value.trim();
+      if(!em){
+        nlMsg.textContent = 'Enter an email to subscribe.';
+        return;
+      }
+      if(!validateEmail(em)){
+        nlMsg.textContent = 'That email doesn\u2019t pass the \u201clooks real\u201d test.';
+        return;
+      }
+      nlMsg.textContent = 'Subscribed (not really). Hook this up to Mailchimp/ConvertKit/etc.';
+      newsletterForm.reset();
+    });
+  </script>
+</body>
+</html>
