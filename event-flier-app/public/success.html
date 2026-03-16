@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Flier is Ready! — EventFlier</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="/" class="logo">⚡ EventFlier</a>
+    </div>
+  </header>
+
+  <main class="success-main">
+    <div id="loading-state" class="center-card">
+      <div class="spinner"></div>
+      <p>Generating your flier…</p>
+    </div>
+
+    <div id="success-card" class="card success-card hidden">
+      <div class="card-header success-header">
+        <div class="success-icon">🎉</div>
+        <h1>Your Flier is Ready!</h1>
+        <p id="success-name" class="success-name"></p>
+      </div>
+
+      <div class="flier-preview-wrap">
+        <img id="flier-img" src="" alt="Your personalized event flier" class="flier-preview" />
+      </div>
+
+      <div class="success-actions">
+        <a id="download-btn" href="#" class="btn btn-primary btn-lg" download="event-flier.png">
+          ⬇️ Download My Flier
+        </a>
+        <button id="share-btn" class="btn btn-outline btn-lg hidden">
+          🔗 Share
+        </button>
+      </div>
+
+      <div class="success-footer">
+        <p>Want to create fliers for your own events?</p>
+        <a href="/create.html" class="btn btn-ghost">Create Event Flier →</a>
+      </div>
+    </div>
+
+    <div id="error-card" class="center-card hidden">
+      <div class="error-icon">⚠️</div>
+      <h2>Flier Not Found</h2>
+      <p>This flier link may be invalid.</p>
+      <a href="/" class="btn btn-outline">Back to Home</a>
+    </div>
+  </main>
+
+  <script>
+    const pathParts = window.location.pathname.split('/');
+    const flierId = pathParts[pathParts.length - 1];
+
+    async function loadFlier() {
+      try {
+        const res = await fetch(`/api/fliers/${flierId}`);
+        if (!res.ok) { showError(); return; }
+
+        const data = await res.json();
+
+        document.title = `${data.name}'s Flier — EventFlier`;
+        document.getElementById('success-name').textContent =
+          `Here's your personalized flier for ${data.eventName}, ${data.name}!`;
+
+        const img = document.getElementById('flier-img');
+        img.src = data.flierUrl;
+
+        const dlBtn = document.getElementById('download-btn');
+        dlBtn.href = `/api/fliers/${flierId}/download`;
+
+        // Native share API if available
+        const shareBtn = document.getElementById('share-btn');
+        if (navigator.share) {
+          shareBtn.classList.remove('hidden');
+          shareBtn.addEventListener('click', async () => {
+            try {
+              // Try to share the image file
+              const response = await fetch(data.flierUrl);
+              const blob = await response.blob();
+              const file = new File([blob], 'event-flier.png', { type: 'image/png' });
+
+              if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                await navigator.share({ files: [file], title: data.eventName });
+              } else {
+                await navigator.share({ title: data.eventName, url: window.location.href });
+              }
+            } catch (err) {
+              if (err.name !== 'AbortError') console.error(err);
+            }
+          });
+        }
+
+        document.getElementById('loading-state').classList.add('hidden');
+        document.getElementById('success-card').classList.remove('hidden');
+      } catch (err) {
+        showError();
+      }
+    }
+
+    function showError() {
+      document.getElementById('loading-state').classList.add('hidden');
+      document.getElementById('error-card').classList.remove('hidden');
+    }
+
+    loadFlier();
+  </script>
+</body>
+</html>

@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Event Flier — EventFlier</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="/" class="logo">⚡ EventFlier</a>
+    </div>
+  </header>
+
+  <main class="create-main">
+    <div class="create-container">
+
+      <!-- Step 1: Event Details + Poster Upload -->
+      <div id="step-1" class="card">
+        <div class="card-header">
+          <span class="step-badge">Step 1 of 2</span>
+          <h1>Create Your Event Flier</h1>
+          <p>Fill in your event details and upload the pre-designed poster.</p>
+        </div>
+
+        <form id="details-form">
+          <div class="form-group">
+            <label for="event-name">Event Name <span class="required">*</span></label>
+            <input type="text" id="event-name" class="input" placeholder="e.g. Tech Summit 2025" required />
+          </div>
+          <div class="form-group">
+            <label for="event-description">Description <span class="optional">(optional)</span></label>
+            <textarea id="event-description" class="input textarea" rows="3" placeholder="Brief description of your event…"></textarea>
+          </div>
+          <div class="form-group">
+            <label>Poster Image <span class="required">*</span></label>
+            <div id="upload-zone" class="upload-zone" tabindex="0">
+              <div id="upload-prompt">
+                <div class="upload-icon">🖼️</div>
+                <p><strong>Click or drag</strong> to upload your poster</p>
+                <p class="upload-hint">JPEG, PNG or WebP · Max 15 MB</p>
+              </div>
+              <img id="upload-preview" class="hidden" alt="Poster preview" />
+              <input type="file" id="poster-input" accept="image/jpeg,image/png,image/jpg,image/webp" class="hidden" />
+            </div>
+          </div>
+
+          <div id="upload-actions" class="hidden">
+            <button type="button" class="btn btn-ghost btn-sm" id="change-poster-btn">Change poster</button>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full" id="next-btn" disabled>
+            Next: Mark Photo Area →
+          </button>
+        </form>
+      </div>
+
+      <!-- Step 2: Draw photo placement area on canvas -->
+      <div id="step-2" class="card hidden">
+        <div class="card-header">
+          <span class="step-badge">Step 2 of 2</span>
+          <h2>Mark the Photo Placement Area</h2>
+          <p>Click and drag on the poster to draw a rectangle where each attendee's photo will appear.</p>
+        </div>
+
+        <div class="canvas-container" id="canvas-container">
+          <canvas id="poster-canvas"></canvas>
+          <div id="canvas-hint" class="canvas-hint">Click and drag to select the photo area</div>
+        </div>
+
+        <div id="selection-info" class="selection-info hidden">
+          <div class="selection-badge">✅ Photo area selected</div>
+          <span id="selection-dims" class="selection-dims"></span>
+          <button class="btn btn-ghost btn-sm" id="clear-selection-btn">Clear &amp; redo</button>
+        </div>
+
+        <div class="step2-actions">
+          <button class="btn btn-outline" id="back-btn">← Back</button>
+          <button class="btn btn-primary" id="create-btn" disabled>Create Event &amp; Get Link</button>
+        </div>
+
+        <div id="create-error" class="error-msg hidden"></div>
+      </div>
+
+      <!-- Result: share link -->
+      <div id="step-result" class="card hidden">
+        <div class="card-header result-header">
+          <div class="success-icon">🎉</div>
+          <h2>Your Event Flier Is Ready!</h2>
+          <p id="result-event-name" class="result-event-name"></p>
+        </div>
+
+        <div class="share-box">
+          <label>Share this link with your attendees:</label>
+          <div class="share-input-row">
+            <input type="text" id="share-link" class="input" readonly />
+            <button class="btn btn-primary" id="copy-btn">Copy</button>
+          </div>
+          <p class="share-hint">Attendees visit the link, connect with LinkedIn, and get a personalized flier with their photo — instantly.</p>
+        </div>
+
+        <div class="result-actions">
+          <a href="/create.html" class="btn btn-outline">Create Another Event</a>
+          <a id="view-event-link" href="#" class="btn btn-ghost">Preview Attendee Page →</a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    // ── State ──────────────────────────────────────────────────────────────────
+    let posterFile = null;
+    let posterImage = null;    // HTMLImageElement
+    let canvasScale = 1;       // display scale factor
+    let selection = null;      // { x, y, w, h } in ACTUAL image pixels
+
+    // Drag state
+    let isDragging = false;
+    let dragStart  = { x: 0, y: 0 };
+    let dragCurrent = { x: 0, y: 0 };
+
+    // ── DOM refs ───────────────────────────────────────────────────────────────
+    const uploadZone       = document.getElementById('upload-zone');
+    const posterInput      = document.getElementById('poster-input');
+    const uploadPreview    = document.getElementById('upload-preview');
+    const uploadPrompt     = document.getElementById('upload-prompt');
+    const uploadActions    = document.getElementById('upload-actions');
+    const nextBtn          = document.getElementById('next-btn');
+    const changePosterBtn  = document.getElementById('change-poster-btn');
+
+    const step1            = document.getElementById('step-1');
+    const step2            = document.getElementById('step-2');
+    const stepResult       = document.getElementById('step-result');
+
+    const canvas           = document.getElementById('poster-canvas');
+    const ctx              = canvas.getContext('2d');
+    const canvasHint       = document.getElementById('canvas-hint');
+    const selectionInfo    = document.getElementById('selection-info');
+    const selectionDims    = document.getElementById('selection-dims');
+    const clearSelBtn      = document.getElementById('clear-selection-btn');
+    const createBtn        = document.getElementById('create-btn');
+    const backBtn          = document.getElementById('back-btn');
+    const createError      = document.getElementById('create-error');
+
+    const shareLink        = document.getElementById('share-link');
+    const copyBtn          = document.getElementById('copy-btn');
+    const viewEventLink    = document.getElementById('view-event-link');
+    const resultEventName  = document.getElementById('result-event-name');
+
+    // ── Upload Zone ────────────────────────────────────────────────────────────
+    uploadZone.addEventListener('click', () => posterInput.click());
+    uploadZone.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') posterInput.click(); });
+    uploadZone.addEventListener('dragover', e => { e.preventDefault(); uploadZone.classList.add('dragover'); });
+    uploadZone.addEventListener('dragleave', () => uploadZone.classList.remove('dragover'));
+    uploadZone.addEventListener('drop', e => {
+      e.preventDefault();
+      uploadZone.classList.remove('dragover');
+      if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
+    });
+
+    posterInput.addEventListener('change', () => {
+      if (posterInput.files[0]) handleFile(posterInput.files[0]);
+    });
+
+    changePosterBtn.addEventListener('click', () => {
+      posterInput.value = '';
+      posterFile = null;
+      posterImage = null;
+      uploadPreview.classList.add('hidden');
+      uploadPrompt.classList.remove('hidden');
+      uploadActions.classList.add('hidden');
+      uploadZone.classList.remove('has-image');
+      nextBtn.disabled = true;
+    });
+
+    function handleFile(file) {
+      if (!file.type.startsWith('image/')) {
+        alert('Please upload an image file (JPEG, PNG, or WebP).');
+        return;
+      }
+      posterFile = file;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        uploadPreview.src = e.target.result;
+        uploadPreview.classList.remove('hidden');
+        uploadPrompt.classList.add('hidden');
+        uploadActions.classList.remove('hidden');
+        uploadZone.classList.add('has-image');
+        nextBtn.disabled = false;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // ── Step 1 Form ────────────────────────────────────────────────────────────
+    document.getElementById('details-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!posterFile) { alert('Please upload a poster image.'); return; }
+      step1.classList.add('hidden');
+      step2.classList.remove('hidden');
+      loadPosterOnCanvas();
+    });
+
+    backBtn.addEventListener('click', () => {
+      step2.classList.add('hidden');
+      step1.classList.remove('hidden');
+    });
+
+    // ── Canvas: Load Poster ────────────────────────────────────────────────────
+    function loadPosterOnCanvas() {
+      posterImage = new Image();
+      posterImage.onload = () => {
+        const container = document.getElementById('canvas-container');
+        const maxW = container.clientWidth - 4; // minus border
+        canvasScale = Math.min(1, maxW / posterImage.naturalWidth);
+
+        canvas.width  = Math.round(posterImage.naturalWidth  * canvasScale);
+        canvas.height = Math.round(posterImage.naturalHeight * canvasScale);
+
+        clearSelection();
+        drawCanvas();
+      };
+      posterImage.src = URL.createObjectURL(posterFile);
+    }
+
+    function drawCanvas() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(posterImage, 0, 0, canvas.width, canvas.height);
+
+      // Draw existing selection
+      if (selection) {
+        const sx = selection.x * canvasScale;
+        const sy = selection.y * canvasScale;
+        const sw = selection.w * canvasScale;
+        const sh = selection.h * canvasScale;
+        drawSelectionRect(sx, sy, sw, sh, true);
+      }
+
+      // Draw in-progress drag
+      if (isDragging) {
+        const rect = getDragRect();
+        drawSelectionRect(rect.x, rect.y, rect.w, rect.h, false);
+      }
+    }
+
+    function drawSelectionRect(x, y, w, h, confirmed) {
+      // Darken overlay outside selection
+      ctx.save();
+      ctx.fillStyle = 'rgba(0,0,0,0.4)';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.clearRect(x, y, w, h);
+      ctx.restore();
+
+      // Border
+      ctx.save();
+      ctx.strokeStyle = confirmed ? '#0077B5' : '#fff';
+      ctx.lineWidth   = confirmed ? 3 : 2;
+      ctx.setLineDash(confirmed ? [] : [6, 3]);
+      ctx.strokeRect(x, y, w, h);
+      ctx.restore();
+
+      // Corner handles
+      if (confirmed) {
+        ctx.save();
+        ctx.fillStyle = '#0077B5';
+        const corners = [[x,y],[x+w,y],[x,y+h],[x+w,y+h]];
+        corners.forEach(([cx,cy]) => {
+          ctx.beginPath();
+          ctx.arc(cx, cy, 6, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        ctx.restore();
+      }
+    }
+
+    // ── Canvas: Mouse / Touch events ───────────────────────────────────────────
+    canvas.addEventListener('mousedown', startDrag);
+    canvas.addEventListener('mousemove', onDrag);
+    canvas.addEventListener('mouseup',   endDrag);
+    canvas.addEventListener('mouseleave', () => { if (isDragging) endDrag(); });
+
+    canvas.addEventListener('touchstart',  e => { e.preventDefault(); startDrag(e.touches[0]); }, { passive: false });
+    canvas.addEventListener('touchmove',   e => { e.preventDefault(); onDrag(e.touches[0]); },   { passive: false });
+    canvas.addEventListener('touchend',    e => { e.preventDefault(); endDrag(); },               { passive: false });
+
+    function getCanvasXY(e) {
+      const rect = canvas.getBoundingClientRect();
+      return {
+        x: Math.max(0, Math.min(canvas.width,  e.clientX - rect.left)),
+        y: Math.max(0, Math.min(canvas.height, e.clientY - rect.top))
+      };
+    }
+
+    function startDrag(e) {
+      isDragging = true;
+      selection  = null;
+      selectionInfo.classList.add('hidden');
+      createBtn.disabled = true;
+      canvasHint.textContent = 'Release to confirm the photo area';
+      dragStart = dragCurrent = getCanvasXY(e);
+      drawCanvas();
+    }
+
+    function onDrag(e) {
+      if (!isDragging) return;
+      dragCurrent = getCanvasXY(e);
+      drawCanvas();
+    }
+
+    function endDrag() {
+      if (!isDragging) return;
+      isDragging = false;
+      const rect = getDragRect();
+
+      if (rect.w < 10 || rect.h < 10) {
+        canvasHint.textContent = 'Too small — try again by clicking and dragging';
+        drawCanvas();
+        return;
+      }
+
+      // Convert canvas coords back to actual image pixel coords
+      selection = {
+        x: Math.round(rect.x / canvasScale),
+        y: Math.round(rect.y / canvasScale),
+        w: Math.round(rect.w / canvasScale),
+        h: Math.round(rect.h / canvasScale)
+      };
+
+      selectionDims.textContent = `${selection.w} × ${selection.h} px`;
+      selectionInfo.classList.remove('hidden');
+      canvasHint.textContent = 'Photo area locked in! Draw again to change it.';
+      createBtn.disabled = false;
+      drawCanvas();
+    }
+
+    function getDragRect() {
+      const x = Math.min(dragStart.x, dragCurrent.x);
+      const y = Math.min(dragStart.y, dragCurrent.y);
+      const w = Math.abs(dragCurrent.x - dragStart.x);
+      const h = Math.abs(dragCurrent.y - dragStart.y);
+      return { x, y, w, h };
+    }
+
+    function clearSelection() {
+      selection = null;
+      isDragging = false;
+      selectionInfo.classList.add('hidden');
+      createBtn.disabled = true;
+      canvasHint.textContent = 'Click and drag to select the photo area';
+    }
+
+    clearSelBtn.addEventListener('click', () => {
+      clearSelection();
+      drawCanvas();
+    });
+
+    // ── Create Event ───────────────────────────────────────────────────────────
+    createBtn.addEventListener('click', async () => {
+      if (!selection) return;
+      createError.classList.add('hidden');
+      createBtn.disabled = true;
+      createBtn.textContent = 'Creating…';
+
+      const formData = new FormData();
+      formData.append('poster',        posterFile);
+      formData.append('name',          document.getElementById('event-name').value.trim());
+      formData.append('description',   document.getElementById('event-description').value.trim());
+      formData.append('photo_x',       selection.x);
+      formData.append('photo_y',       selection.y);
+      formData.append('photo_width',   selection.w);
+      formData.append('photo_height',  selection.h);
+
+      try {
+        const res  = await fetch('/api/events', { method: 'POST', body: formData });
+        const data = await res.json();
+
+        if (!res.ok) throw new Error(data.error || 'Failed to create event');
+
+        step2.classList.add('hidden');
+        stepResult.classList.remove('hidden');
+
+        shareLink.value = data.eventUrl;
+        resultEventName.textContent = document.getElementById('event-name').value.trim();
+        viewEventLink.href = `/event/${data.eventId}`;
+      } catch (err) {
+        createError.textContent = err.message;
+        createError.classList.remove('hidden');
+        createBtn.disabled = false;
+        createBtn.textContent = 'Create Event & Get Link';
+      }
+    });
+
+    // ── Copy link ──────────────────────────────────────────────────────────────
+    copyBtn.addEventListener('click', () => {
+      navigator.clipboard.writeText(shareLink.value).then(() => {
+        copyBtn.textContent = 'Copied!';
+        copyBtn.classList.add('btn-success');
+        setTimeout(() => {
+          copyBtn.textContent = 'Copy';
+          copyBtn.classList.remove('btn-success');
+        }, 2000);
+      });
+    });
+  </script>
+</body>
+</html>

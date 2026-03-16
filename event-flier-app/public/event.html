@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Event Flier — EventFlier</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="/" class="logo">⚡ EventFlier</a>
+    </div>
+  </header>
+
+  <main class="event-main">
+    <div id="loading-state" class="center-card">
+      <div class="spinner"></div>
+      <p>Loading event…</p>
+    </div>
+
+    <div id="event-card" class="card event-card hidden">
+      <div class="card-header">
+        <h1 id="event-name">Event</h1>
+        <p id="event-description" class="event-desc"></p>
+      </div>
+
+      <div class="poster-preview-wrap">
+        <img id="event-poster" src="" alt="Event poster" class="poster-preview" />
+        <div class="poster-overlay">
+          <span>Your photo will appear on this flier</span>
+        </div>
+      </div>
+
+      <div id="error-banner" class="error-banner hidden"></div>
+
+      <div class="linkedin-action">
+        <p class="linkedin-desc">Connect with LinkedIn to pull your profile photo and generate your personalized flier in seconds.</p>
+        <a id="linkedin-btn" href="#" class="btn btn-linkedin btn-lg">
+          <svg class="linkedin-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+          </svg>
+          Add My Photo via LinkedIn
+        </a>
+        <p class="privacy-note">We only read your profile photo. No posting, no following.</p>
+      </div>
+    </div>
+
+    <div id="not-found" class="center-card hidden">
+      <div class="error-icon">🔍</div>
+      <h2>Event Not Found</h2>
+      <p>This event link may be invalid or expired.</p>
+      <a href="/" class="btn btn-outline">Back to Home</a>
+    </div>
+  </main>
+
+  <script>
+    const pathParts = window.location.pathname.split('/');
+    const eventId = pathParts[pathParts.length - 1];
+
+    const params = new URLSearchParams(window.location.search);
+    const urlError = params.get('error');
+
+    async function loadEvent() {
+      try {
+        const res  = await fetch(`/api/events/${eventId}`);
+        if (res.status === 404) { showNotFound(); return; }
+        if (!res.ok) throw new Error('Failed to load');
+
+        const event = await res.json();
+
+        document.title = `${event.name} — EventFlier`;
+        document.getElementById('event-name').textContent = event.name;
+
+        const descEl = document.getElementById('event-description');
+        if (event.description) {
+          descEl.textContent = event.description;
+        } else {
+          descEl.style.display = 'none';
+        }
+
+        document.getElementById('event-poster').src = event.posterUrl;
+        document.getElementById('linkedin-btn').href = `/auth/linkedin?eventId=${eventId}`;
+
+        if (urlError) showError(urlError);
+
+        document.getElementById('loading-state').classList.add('hidden');
+        document.getElementById('event-card').classList.remove('hidden');
+      } catch (err) {
+        showNotFound();
+      }
+    }
+
+    function showNotFound() {
+      document.getElementById('loading-state').classList.add('hidden');
+      document.getElementById('not-found').classList.remove('hidden');
+    }
+
+    function showError(code) {
+      const messages = {
+        linkedin_denied: 'You declined LinkedIn access. Please try again to generate your flier.',
+        invalid_state:   'Something went wrong with the LinkedIn authentication. Please try again.',
+        no_picture:      'Your LinkedIn profile does not have a public photo. Please add one and try again.',
+        oauth_failed:    'LinkedIn authentication failed. Please try again in a moment.',
+        event_not_found: 'This event no longer exists.'
+      };
+      const banner = document.getElementById('error-banner');
+      banner.textContent = messages[code] || 'Something went wrong. Please try again.';
+      banner.classList.remove('hidden');
+    }
+
+    loadEvent();
+  </script>
+</body>
+</html>
