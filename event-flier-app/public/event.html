@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Get Your Flier — EventFlier</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="/" class="logo">⚡ EventFlier</a>
+    </div>
+  </header>
+
+  <main class="event-main">
+
+    <!-- Loading -->
+    <div id="loading-state" class="center-card">
+      <div class="spinner"></div>
+      <p>Loading event…</p>
+    </div>
+
+    <!-- Event card -->
+    <div id="event-card" class="card event-card hidden">
+
+      <div class="card-header">
+        <h1 id="event-name"></h1>
+        <p id="event-description" class="event-desc"></p>
+      </div>
+
+      <!-- Poster preview -->
+      <div class="poster-preview-wrap">
+        <img id="event-poster" src="" alt="Event poster" class="poster-preview" />
+        <div class="poster-overlay">Your photo will be placed on this flier</div>
+      </div>
+
+      <!-- Upload form -->
+      <div id="upload-form-section">
+        <h3 class="form-section-title">Add Your Details</h3>
+
+        <div id="form-error" class="error-banner hidden"></div>
+
+        <form id="attend-form">
+          <!-- Name -->
+          <div class="form-group">
+            <label for="attendee-name">Your Name <span class="required">*</span></label>
+            <input type="text" id="attendee-name" class="input" placeholder="e.g. Jane Smith" required autocomplete="name" />
+            <div id="name-hint" class="field-hint hidden">This name will appear on your personalised flier.</div>
+          </div>
+
+          <!-- Photo upload -->
+          <div class="form-group">
+            <label>Your Photo <span class="required">*</span></label>
+            <div id="photo-upload-zone" class="photo-upload-zone" tabindex="0">
+              <!-- Default prompt -->
+              <div id="photo-prompt" class="photo-prompt">
+                <div class="photo-upload-icon">📷</div>
+                <p><strong>Click or drag &amp; drop</strong> your photo here</p>
+                <p class="upload-hint">JPEG · PNG · WebP &nbsp;·&nbsp; Max 10 MB</p>
+              </div>
+              <!-- Preview -->
+              <div id="photo-preview-wrap" class="photo-preview-wrap hidden">
+                <img id="photo-preview-img" src="" alt="Your photo preview" class="photo-preview-img" />
+                <button type="button" class="photo-change-btn" id="change-photo-btn">Change photo</button>
+              </div>
+              <input type="file" id="photo-input" accept="image/jpeg,image/png,image/jpg,image/webp" class="hidden" />
+            </div>
+          </div>
+
+          <button type="submit" id="submit-btn" class="btn btn-primary btn-full" disabled>
+            Generate My Flier →
+          </button>
+        </form>
+      </div>
+
+      <!-- Generating state -->
+      <div id="generating-state" class="generating-state hidden">
+        <div class="spinner"></div>
+        <p>Generating your personalised flier…</p>
+      </div>
+
+    </div><!-- /event-card -->
+
+    <!-- Not found -->
+    <div id="not-found" class="center-card hidden">
+      <div class="error-icon">🔍</div>
+      <h2>Event Not Found</h2>
+      <p>This link may be invalid or the event may no longer exist.</p>
+      <a href="/" class="btn btn-outline">Back to Home</a>
+    </div>
+
+  </main>
+
+  <script>
+    const pathParts = window.location.pathname.split('/');
+    const eventId   = pathParts[pathParts.length - 1];
+
+    let selectedPhoto = null;
+    let hasNameZone   = false;
+
+    // ── DOM refs ──────────────────────────────────────────────────────────────
+    const photoUploadZone  = document.getElementById('photo-upload-zone');
+    const photoInput       = document.getElementById('photo-input');
+    const photoPrompt      = document.getElementById('photo-prompt');
+    const photoPreviewWrap = document.getElementById('photo-preview-wrap');
+    const photoPreviewImg  = document.getElementById('photo-preview-img');
+    const changePhotoBtn   = document.getElementById('change-photo-btn');
+    const submitBtn        = document.getElementById('submit-btn');
+    const attendeeName     = document.getElementById('attendee-name');
+    const nameHint         = document.getElementById('name-hint');
+    const formError        = document.getElementById('form-error');
+
+    // ── Load event ────────────────────────────────────────────────────────────
+    async function loadEvent() {
+      try {
+        const res = await fetch(`/api/events/${eventId}`);
+        if (res.status === 404) { showNotFound(); return; }
+        if (!res.ok) throw new Error();
+
+        const event = await res.json();
+        hasNameZone = event.hasNameZone;
+
+        document.title = `${event.name} — EventFlier`;
+        document.getElementById('event-name').textContent = event.name;
+
+        const descEl = document.getElementById('event-description');
+        if (event.description) descEl.textContent = event.description;
+        else descEl.style.display = 'none';
+
+        document.getElementById('event-poster').src = event.posterUrl;
+
+        // Show name hint only if there's a name zone
+        if (hasNameZone) nameHint.classList.remove('hidden');
+
+        document.getElementById('loading-state').classList.add('hidden');
+        document.getElementById('event-card').classList.remove('hidden');
+      } catch {
+        showNotFound();
+      }
+    }
+
+    function showNotFound() {
+      document.getElementById('loading-state').classList.add('hidden');
+      document.getElementById('not-found').classList.remove('hidden');
+    }
+
+    // ── Photo upload zone ──────────────────────────────────────────────────────
+    photoUploadZone.addEventListener('click', () => photoInput.click());
+    photoUploadZone.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') photoInput.click(); });
+    photoUploadZone.addEventListener('dragover', e => { e.preventDefault(); photoUploadZone.classList.add('dragover'); });
+    photoUploadZone.addEventListener('dragleave', () => photoUploadZone.classList.remove('dragover'));
+    photoUploadZone.addEventListener('drop', e => {
+      e.preventDefault(); photoUploadZone.classList.remove('dragover');
+      if (e.dataTransfer.files[0]) handlePhoto(e.dataTransfer.files[0]);
+    });
+    photoInput.addEventListener('change', () => { if (photoInput.files[0]) handlePhoto(photoInput.files[0]); });
+    changePhotoBtn.addEventListener('click', e => { e.stopPropagation(); photoInput.click(); });
+
+    function handlePhoto(file) {
+      if (!file.type.startsWith('image/')) { showError('Please upload an image file (JPEG, PNG or WebP).'); return; }
+      selectedPhoto = file;
+
+      const reader = new FileReader();
+      reader.onload = e => {
+        photoPreviewImg.src = e.target.result;
+        photoPrompt.classList.add('hidden');
+        photoPreviewWrap.classList.remove('hidden');
+        checkReady();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    attendeeName.addEventListener('input', checkReady);
+
+    function checkReady() {
+      submitBtn.disabled = !(selectedPhoto && attendeeName.value.trim());
+    }
+
+    // ── Submit ────────────────────────────────────────────────────────────────
+    document.getElementById('attend-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      if (!selectedPhoto || !attendeeName.value.trim()) return;
+
+      formError.classList.add('hidden');
+      document.getElementById('upload-form-section').classList.add('hidden');
+      document.getElementById('generating-state').classList.remove('hidden');
+
+      const formData = new FormData();
+      formData.append('photo', selectedPhoto);
+      formData.append('name',  attendeeName.value.trim());
+
+      try {
+        const res  = await fetch(`/api/events/${eventId}/attend`, { method: 'POST', body: formData });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Something went wrong');
+        window.location.href = `/flier/${data.flierId}`;
+      } catch (err) {
+        document.getElementById('generating-state').classList.add('hidden');
+        document.getElementById('upload-form-section').classList.remove('hidden');
+        showError(err.message);
+      }
+    });
+
+    function showError(msg) {
+      formError.textContent = msg;
+      formError.classList.remove('hidden');
+      formError.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    loadEvent();
+  </script>
+</body>
+</html>

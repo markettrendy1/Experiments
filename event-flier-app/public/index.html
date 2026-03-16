@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EventFlier — Personalized Event E-Fliers</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="/" class="logo">⚡ EventFlier</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Personalized Event<br>E-Fliers in Seconds</h1>
+        <p class="hero-sub">Upload your poster, mark where the photo goes, and share a link. Attendees connect with LinkedIn and get a personalized flier with their face on it — instantly.</p>
+        <div class="hero-actions">
+          <a href="/create.html" class="btn btn-primary btn-lg">Create Event Flier</a>
+          <button class="btn btn-outline btn-lg" onclick="document.getElementById('find-section').scrollIntoView({behavior:'smooth'})">I Have an Event Link</button>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="poster-mockup">
+          <div class="poster-inner">
+            <div class="poster-title">TECH SUMMIT 2025</div>
+            <div class="poster-photo-slot">
+              <div class="slot-label">📸 Your Photo Here</div>
+            </div>
+            <div class="poster-details">
+              <div class="poster-detail-line"></div>
+              <div class="poster-detail-line short"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="steps">
+      <h2>How It Works</h2>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h3>Upload Your Poster</h3>
+          <p>Start with your beautifully designed event poster. Leave a space where attendees' photos will go.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h3>Mark the Photo Zone</h3>
+          <p>Draw a rectangle on the poster to tell us exactly where each attendee's photo should appear.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h3>Share the Link</h3>
+          <p>Share your event link with attendees. They click it, connect with LinkedIn, and their flier is generated instantly.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">4</div>
+          <h3>Download &amp; Share</h3>
+          <p>Each attendee gets a personalized flier with their LinkedIn photo placed perfectly on your design.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Find event by ID -->
+    <section class="find-section" id="find-section">
+      <div class="find-box">
+        <h2>Join an Event</h2>
+        <p>Have an event code or link? Enter it below to get your personalized flier.</p>
+        <form id="find-form" class="find-form">
+          <input
+            type="text"
+            id="event-id-input"
+            placeholder="Paste event link or enter event code…"
+            class="input"
+            autocomplete="off"
+          />
+          <button type="submit" class="btn btn-primary">Go to Event</button>
+        </form>
+        <div id="find-error" class="error-msg hidden"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Built with ❤️ · EventFlier</p>
+  </footer>
+
+  <script>
+    document.getElementById('find-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const raw = document.getElementById('event-id-input').value.trim();
+      if (!raw) return;
+
+      // Accept either a full URL or a raw event ID
+      let eventId = raw;
+      try {
+        const url = new URL(raw);
+        const match = url.pathname.match(/\/event\/([a-f0-9]+)/i);
+        if (match) eventId = match[1];
+      } catch (_) {
+        // raw is just the id
+      }
+
+      if (!/^[a-f0-9]{16}$/i.test(eventId)) {
+        const err = document.getElementById('find-error');
+        err.textContent = 'That doesn\'t look like a valid event code. Please check and try again.';
+        err.classList.remove('hidden');
+        return;
+      }
+
+      window.location.href = `/event/${eventId}`;
+    });
+  </script>
+</body>
+</html>

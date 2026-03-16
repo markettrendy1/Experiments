@@ -1,0 +1,19 @@
+{
+  "name": "event-flier-app",
+  "version": "1.0.0",
+  "description": "Create personalized event e-fliers using LinkedIn profile photos",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "axios": "^1.6.0",
+    "better-sqlite3": "^9.4.0",
+    "dotenv": "^16.4.0",
+    "express": "^4.18.0",
+    "express-session": "^1.18.0",
+    "multer": "^2.1.1",
+    "sharp": "^0.33.0"
+  }
+}
