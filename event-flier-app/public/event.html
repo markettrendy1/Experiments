@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Event Flier — EventFlier</title>
+  <title>Get Your Flier — EventFlier</title>
   <link rel="stylesheet" href="/style.css" />
 </head>
 <body>
@@ -14,79 +14,128 @@
   </header>
 
   <main class="event-main">
+
+    <!-- Loading -->
     <div id="loading-state" class="center-card">
       <div class="spinner"></div>
       <p>Loading event…</p>
     </div>
 
+    <!-- Event card -->
     <div id="event-card" class="card event-card hidden">
+
       <div class="card-header">
-        <h1 id="event-name">Event</h1>
+        <h1 id="event-name"></h1>
         <p id="event-description" class="event-desc"></p>
       </div>
 
+      <!-- Poster preview -->
       <div class="poster-preview-wrap">
         <img id="event-poster" src="" alt="Event poster" class="poster-preview" />
-        <div class="poster-overlay">
-          <span>Your photo will appear on this flier</span>
-        </div>
+        <div class="poster-overlay">Your photo will be placed on this flier</div>
       </div>
 
-      <div id="error-banner" class="error-banner hidden"></div>
+      <!-- Upload form -->
+      <div id="upload-form-section">
+        <h3 class="form-section-title">Add Your Details</h3>
 
-      <div class="linkedin-action">
-        <p class="linkedin-desc">Connect with LinkedIn to pull your profile photo and generate your personalized flier in seconds.</p>
-        <a id="linkedin-btn" href="#" class="btn btn-linkedin btn-lg">
-          <svg class="linkedin-icon" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-          </svg>
-          Add My Photo via LinkedIn
-        </a>
-        <p class="privacy-note">We only read your profile photo. No posting, no following.</p>
+        <div id="form-error" class="error-banner hidden"></div>
+
+        <form id="attend-form">
+          <!-- Name -->
+          <div class="form-group">
+            <label for="attendee-name">Your Name <span class="required">*</span></label>
+            <input type="text" id="attendee-name" class="input" placeholder="e.g. Jane Smith" required autocomplete="name" />
+            <div id="name-hint" class="field-hint hidden">This name will appear on your personalised flier.</div>
+          </div>
+
+          <!-- Photo upload -->
+          <div class="form-group">
+            <label>Your Photo <span class="required">*</span></label>
+            <div id="photo-upload-zone" class="photo-upload-zone" tabindex="0">
+              <!-- Default prompt -->
+              <div id="photo-prompt" class="photo-prompt">
+                <div class="photo-upload-icon">📷</div>
+                <p><strong>Click or drag &amp; drop</strong> your photo here</p>
+                <p class="upload-hint">JPEG · PNG · WebP &nbsp;·&nbsp; Max 10 MB</p>
+              </div>
+              <!-- Preview -->
+              <div id="photo-preview-wrap" class="photo-preview-wrap hidden">
+                <img id="photo-preview-img" src="" alt="Your photo preview" class="photo-preview-img" />
+                <button type="button" class="photo-change-btn" id="change-photo-btn">Change photo</button>
+              </div>
+              <input type="file" id="photo-input" accept="image/jpeg,image/png,image/jpg,image/webp" class="hidden" />
+            </div>
+          </div>
+
+          <button type="submit" id="submit-btn" class="btn btn-primary btn-full" disabled>
+            Generate My Flier →
+          </button>
+        </form>
       </div>
-    </div>
 
+      <!-- Generating state -->
+      <div id="generating-state" class="generating-state hidden">
+        <div class="spinner"></div>
+        <p>Generating your personalised flier…</p>
+      </div>
+
+    </div><!-- /event-card -->
+
+    <!-- Not found -->
     <div id="not-found" class="center-card hidden">
       <div class="error-icon">🔍</div>
       <h2>Event Not Found</h2>
-      <p>This event link may be invalid or expired.</p>
+      <p>This link may be invalid or the event may no longer exist.</p>
       <a href="/" class="btn btn-outline">Back to Home</a>
     </div>
+
   </main>
 
   <script>
     const pathParts = window.location.pathname.split('/');
-    const eventId = pathParts[pathParts.length - 1];
+    const eventId   = pathParts[pathParts.length - 1];
 
-    const params = new URLSearchParams(window.location.search);
-    const urlError = params.get('error');
+    let selectedPhoto = null;
+    let hasNameZone   = false;
 
+    // ── DOM refs ──────────────────────────────────────────────────────────────
+    const photoUploadZone  = document.getElementById('photo-upload-zone');
+    const photoInput       = document.getElementById('photo-input');
+    const photoPrompt      = document.getElementById('photo-prompt');
+    const photoPreviewWrap = document.getElementById('photo-preview-wrap');
+    const photoPreviewImg  = document.getElementById('photo-preview-img');
+    const changePhotoBtn   = document.getElementById('change-photo-btn');
+    const submitBtn        = document.getElementById('submit-btn');
+    const attendeeName     = document.getElementById('attendee-name');
+    const nameHint         = document.getElementById('name-hint');
+    const formError        = document.getElementById('form-error');
+
+    // ── Load event ────────────────────────────────────────────────────────────
     async function loadEvent() {
       try {
-        const res  = await fetch(`/api/events/${eventId}`);
+        const res = await fetch(`/api/events/${eventId}`);
         if (res.status === 404) { showNotFound(); return; }
-        if (!res.ok) throw new Error('Failed to load');
+        if (!res.ok) throw new Error();
 
         const event = await res.json();
+        hasNameZone = event.hasNameZone;
 
         document.title = `${event.name} — EventFlier`;
         document.getElementById('event-name').textContent = event.name;
 
         const descEl = document.getElementById('event-description');
-        if (event.description) {
-          descEl.textContent = event.description;
-        } else {
-          descEl.style.display = 'none';
-        }
+        if (event.description) descEl.textContent = event.description;
+        else descEl.style.display = 'none';
 
         document.getElementById('event-poster').src = event.posterUrl;
-        document.getElementById('linkedin-btn').href = `/auth/linkedin?eventId=${eventId}`;
 
-        if (urlError) showError(urlError);
+        // Show name hint only if there's a name zone
+        if (hasNameZone) nameHint.classList.remove('hidden');
 
         document.getElementById('loading-state').classList.add('hidden');
         document.getElementById('event-card').classList.remove('hidden');
-      } catch (err) {
+      } catch {
         showNotFound();
       }
     }
@@ -96,17 +145,67 @@
       document.getElementById('not-found').classList.remove('hidden');
     }
 
-    function showError(code) {
-      const messages = {
-        linkedin_denied: 'You declined LinkedIn access. Please try again to generate your flier.',
-        invalid_state:   'Something went wrong with the LinkedIn authentication. Please try again.',
-        no_picture:      'Your LinkedIn profile does not have a public photo. Please add one and try again.',
-        oauth_failed:    'LinkedIn authentication failed. Please try again in a moment.',
-        event_not_found: 'This event no longer exists.'
+    // ── Photo upload zone ──────────────────────────────────────────────────────
+    photoUploadZone.addEventListener('click', () => photoInput.click());
+    photoUploadZone.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') photoInput.click(); });
+    photoUploadZone.addEventListener('dragover', e => { e.preventDefault(); photoUploadZone.classList.add('dragover'); });
+    photoUploadZone.addEventListener('dragleave', () => photoUploadZone.classList.remove('dragover'));
+    photoUploadZone.addEventListener('drop', e => {
+      e.preventDefault(); photoUploadZone.classList.remove('dragover');
+      if (e.dataTransfer.files[0]) handlePhoto(e.dataTransfer.files[0]);
+    });
+    photoInput.addEventListener('change', () => { if (photoInput.files[0]) handlePhoto(photoInput.files[0]); });
+    changePhotoBtn.addEventListener('click', e => { e.stopPropagation(); photoInput.click(); });
+
+    function handlePhoto(file) {
+      if (!file.type.startsWith('image/')) { showError('Please upload an image file (JPEG, PNG or WebP).'); return; }
+      selectedPhoto = file;
+
+      const reader = new FileReader();
+      reader.onload = e => {
+        photoPreviewImg.src = e.target.result;
+        photoPrompt.classList.add('hidden');
+        photoPreviewWrap.classList.remove('hidden');
+        checkReady();
       };
-      const banner = document.getElementById('error-banner');
-      banner.textContent = messages[code] || 'Something went wrong. Please try again.';
-      banner.classList.remove('hidden');
+      reader.readAsDataURL(file);
+    }
+
+    attendeeName.addEventListener('input', checkReady);
+
+    function checkReady() {
+      submitBtn.disabled = !(selectedPhoto && attendeeName.value.trim());
+    }
+
+    // ── Submit ────────────────────────────────────────────────────────────────
+    document.getElementById('attend-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      if (!selectedPhoto || !attendeeName.value.trim()) return;
+
+      formError.classList.add('hidden');
+      document.getElementById('upload-form-section').classList.add('hidden');
+      document.getElementById('generating-state').classList.remove('hidden');
+
+      const formData = new FormData();
+      formData.append('photo', selectedPhoto);
+      formData.append('name',  attendeeName.value.trim());
+
+      try {
+        const res  = await fetch(`/api/events/${eventId}/attend`, { method: 'POST', body: formData });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Something went wrong');
+        window.location.href = `/flier/${data.flierId}`;
+      } catch (err) {
+        document.getElementById('generating-state').classList.add('hidden');
+        document.getElementById('upload-form-section').classList.remove('hidden');
+        showError(err.message);
+      }
+    });
+
+    function showError(msg) {
+      formError.textContent = msg;
+      formError.classList.remove('hidden');
+      formError.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
     loadEvent();

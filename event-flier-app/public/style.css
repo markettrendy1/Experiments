@@ -502,6 +502,166 @@ img { display: block; max-width: 100%; }
 /* ─── Utility ─────────────────────────────────────────────────────────────── */
 .hidden { display: none !important; }
 
+/* ─── Zone Toolbar (create page step 2) ──────────────────────────────────── */
+.zone-toolbar {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+.zone-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border: 2px solid var(--gray-200);
+  border-radius: var(--radius-sm);
+  background: var(--white);
+  color: var(--gray-600);
+  font-size: .875rem;
+  font-weight: 600;
+  font-family: var(--font);
+  cursor: pointer;
+  transition: border-color .15s, background .15s, color .15s;
+}
+.zone-btn:hover { border-color: var(--gray-400); color: var(--gray-800); }
+.zone-btn.active[data-mode="photo"] { border-color: #0077B5; background: #E8F4FC; color: #0077B5; }
+.zone-btn.active[data-mode="name"]  { border-color: #9333EA; background: #F5F0FF; color: #9333EA; }
+
+.zone-dot {
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.photo-dot { background: #0077B5; }
+.name-dot  { background: #9333EA; }
+
+.zone-status {
+  font-size: .75rem;
+  font-weight: 500;
+  background: var(--gray-100);
+  color: var(--gray-400);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+.zone-status--set { background: #ECFDF5; color: var(--green); }
+
+.zone-legend {
+  display: flex;
+  gap: 16px;
+  font-size: .8125rem;
+  color: var(--gray-600);
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+.legend-swatch {
+  display: inline-block;
+  width: 28px; height: 10px;
+  border-radius: 3px;
+  margin-right: 4px;
+  vertical-align: middle;
+}
+.photo-swatch { background: rgba(0,119,181,0.35); border: 2px solid #0077B5; }
+.name-swatch  { background: rgba(147,51,234,0.25); border: 2px solid #9333EA; }
+
+/* ─── Zone status badges row ──────────────────────────────────────────────── */
+.zones-status-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+.zone-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--gray-50);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  font-size: .8125rem;
+  color: var(--gray-700);
+  flex: 1;
+  min-width: 200px;
+}
+.badge-clear {
+  margin-left: auto;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--gray-400);
+  font-size: .875rem;
+  padding: 0 2px;
+  line-height: 1;
+  transition: color .15s;
+}
+.badge-clear:hover { color: #DC2626; }
+
+/* ─── Attendee page: photo upload zone ───────────────────────────────────── */
+.form-section-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+  padding-top: 4px;
+}
+.photo-upload-zone {
+  border: 2px dashed var(--gray-200);
+  border-radius: var(--radius);
+  background: var(--gray-50);
+  cursor: pointer;
+  transition: border-color .15s, background .15s;
+  overflow: hidden;
+}
+.photo-upload-zone:hover,
+.photo-upload-zone.dragover { border-color: var(--blue); background: var(--blue-light); }
+.photo-prompt {
+  padding: 36px 24px;
+  text-align: center;
+}
+.photo-upload-icon { font-size: 2.25rem; margin-bottom: 8px; }
+.photo-prompt p    { color: var(--gray-600); font-size: .9375rem; margin-bottom: 4px; }
+
+.photo-preview-wrap {
+  position: relative;
+  line-height: 0;
+}
+.photo-preview-img {
+  width: 100%;
+  max-height: 360px;
+  object-fit: cover;
+  display: block;
+  border-radius: calc(var(--radius) - 2px);
+}
+.photo-change-btn {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  background: rgba(0,0,0,.55);
+  color: white;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 6px 14px;
+  font-size: .8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .15s;
+}
+.photo-change-btn:hover { background: rgba(0,0,0,.75); }
+
+.field-hint {
+  font-size: .8rem;
+  color: var(--gray-400);
+  margin-top: 5px;
+}
+
+/* ─── Generating state ────────────────────────────────────────────────────── */
+.generating-state {
+  text-align: center;
+  padding: 40px 0 20px;
+  color: var(--gray-600);
+}
+.generating-state .spinner { margin: 0 auto 16px; }
+
 /* ─── Responsive ──────────────────────────────────────────────────────────── */
 @media (max-width: 768px) {
   .hero {
